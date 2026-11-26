@@ -1,0 +1,11 @@
+edition_id: summa-i-q2-a3-dominican
+language: en
+reference_scheme: scholastic-article
+reference_evidence: https://bibliothecacatholica.com/summa/1/q2/a3/
+sections:
+  - {locator: obj1, heading: Objection 1, reference: i.q2.a3.obj1}
+  - {locator: obj2, heading: Objection 2, reference: i.q2.a3.obj2}
+  - {locator: sed-contra, heading: On the contrary, reference: i.q2.a3.sed-contra}
+  - {locator: respondeo, heading: I answer that, reference: i.q2.a3.respondeo}
+  - {locator: ad1, heading: Reply to objection 1, reference: i.q2.a3.ad1}
+  - {locator: ad2, heading: Reply to objection 2, reference: i.q2.a3.ad2}

@@ -7,6 +7,7 @@ from tempfile import NamedTemporaryFile
 
 import yaml
 
+from summa_html import parse_article
 
 ROOT = Path(__file__).resolve().parents[1]
 VAULT = ROOT / "vault"
@@ -64,14 +65,13 @@ def reading_path(edition_id, edition, work):
     return edition_directory(edition_id, edition, work) / "text.md"
 
 
-def read_sections(edition):
-    source = edition["source"]
-    if source["format"] != "sectioned-text-v1":
-        raise ValueError(f"Unsupported input format: {source['format']}")
-    data = (ROOT / source["path"]).read_bytes()
-    verify_digest(data, source["sha256"], source["path"])
+def source_path(edition):
+    return ROOT / edition["source"]["path"]
+
+
+def parse_sectioned_text(text):
     sections = []
-    for block in data.decode("utf-8").strip().split("\n\n"):
+    for block in text.strip().split("\n\n"):
         first, _, remainder = block.partition("\n")
         heading = HEADING.fullmatch(first)
         if heading:
@@ -82,6 +82,21 @@ def read_sections(edition):
             if not sections:
                 raise ValueError("Text precedes the first section")
             sections[-1][2].append(block)
+    return sections
+
+
+def read_sections(edition):
+    source = edition["source"]
+    path = source_path(edition)
+    data = path.read_bytes()
+    verify_digest(data, source["sha256"], path)
+    text = data.decode("utf-8")
+    if source["format"] == "sectioned-text-v1":
+        sections = parse_sectioned_text(text)
+    elif source["format"] == "bibliotheca-summa-html":
+        sections = parse_article(text, source["article"])
+    else:
+        raise ValueError(f"Unsupported input format: {source['format']}")
     locators = [locator for locator, _, _ in sections]
     titles = [title for _, title, _ in sections]
     if (

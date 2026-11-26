@@ -5,3 +5,11 @@ de-ente-et-essentia:
   original_language: la
   authorship: authentic
   authorship_evidence: https://www.corpusthomisticum.org/reopauth.html
+
+summa-theologiae:
+  author_id: aquinas
+  author: Thomas Aquinas
+  title: Summa theologiae
+  original_language: la
+  authorship: authentic
+  authorship_evidence: https://www.corpusthomisticum.org/reopauth.html

@@ -2,16 +2,45 @@
 
 import argparse
 from pathlib import Path
+from functools import partial
 from urllib.request import Request, urlopen
 
-from catalog import CACHE, ROOT, read_catalog, slug, verify_digest, write_bytes
+from catalog import CACHE, ROOT, read_catalog, slug, source_path, verify_digest, write_bytes
+from summa_html import article_fragment
+
+
+def download(url, destination, sha256, extract=None):
+    if destination.is_file():
+        verify_digest(destination.read_bytes(), sha256, destination)
+        return
+    request = Request(url, headers={"User-Agent": "CorpusPhilosophicum/0.1"})
+    with urlopen(request, timeout=45) as response:
+        data = response.read()
+    if extract is not None:
+        data = extract(data)
+    verify_digest(data, sha256, url)
+    write_bytes(destination, data)
+
+
+def acquire_source(edition):
+    source = edition["source"]
+    path = source_path(edition)
+    if "download_url" in source:
+        extract = None
+        if source["format"] == "bibliotheca-summa-html":
+            extract = partial(article_fragment, citation=source["article"])
+        download(source["download_url"], path, source["sha256"], extract)
+        if "inventory" in source:
+            inventory = source["inventory"]
+            download(inventory["url"], ROOT / inventory["path"], inventory["sha256"])
+    else:
+        verify_digest(path.read_bytes(), source["sha256"], path)
 
 
 def acquire(edition_id, edition, include_scans):
-    source = edition["source"]
-    verify_digest((ROOT / source["path"]).read_bytes(), source["sha256"], source["path"])
+    acquire_source(edition)
     directory = CACHE / slug(edition_id)
-    for witness in source["witnesses"]:
+    for witness in edition["source"].get("witnesses", []):
         if witness["kind"] == "scan" and not include_scans:
             continue
         if witness["kind"] == "transcription":
@@ -20,16 +49,8 @@ def acquire(edition_id, edition, include_scans):
         if Path(name).name != name or name in {".", ".."}:
             raise ValueError(f"Invalid witness filename: {name!r}")
         destination = directory / name
-        if destination.is_file():
-            verify_digest(destination.read_bytes(), witness["sha256"], destination)
-            print(f"Verified {destination.relative_to(ROOT)}")
-            continue
-        request = Request(witness["url"], headers={"User-Agent": "CorpusPhilosophicum/0.1"})
-        with urlopen(request, timeout=45) as response:
-            data = response.read()
-        verify_digest(data, witness["sha256"], witness["url"])
-        write_bytes(destination, data)
-        print(f"Fetched {destination.relative_to(ROOT)}")
+        download(witness["url"], destination, witness["sha256"])
+        print(f"Verified {destination.relative_to(ROOT)}")
 
 
 def main():

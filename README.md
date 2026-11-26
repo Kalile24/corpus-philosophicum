@@ -1,34 +1,61 @@
 # Corpus Philosophicum
 
-An open library of primary philosophical texts in version-controlled Markdown. Open the `vault/` folder as an Obsidian vault and start at [Home](vault/Home.md). The initial edition is the [Latin *De ente et essentia*](vault/corpus/aquinas/de-ente-et-essentia/index.md) of Thomas Aquinas, printed in Parma in 1865.
+**Primary philosophical texts in Markdown, ready to read in Obsidian and easy to rebuild.**
 
-| Path | Contents |
-| --- | --- |
-| `vault/corpus/` | Author and work indexes and generated reading notes |
-| `vault/annotations/` | Personal notes, ignored by Git |
-| `metadata/` | Work attribution, edition provenance, rights, and passage maps |
-| `sources/` | Reviewed machine-readable edition inputs |
-| `scripts/` | Python acquisition, generation, and validation |
-| `docs/` | Corpus format, pilot audit, and source review |
+[Browse the vault](vault/Home.md) · [Build a work](#build-a-work) · [Source and licensing notes](#sources-and-rights)
 
-## Reproduce the pilot
+## Read the corpus
 
-Use Python 3.10 or later. The reviewed Latin input and generated Markdown are both included in the repository.
+Open `vault/` as an Obsidian vault and start at [Home](vault/Home.md). The indexes work with standard Markdown links, so you can also browse the corpus directly on GitHub.
+
+| Work | Edition | Coverage |
+| --- | --- | --- |
+| [*De ente et essentia*](vault/corpus/aquinas/de-ente-et-essentia/index.md) | Latin · Parma, 1865 | Prologue and seven chapters, with a map to the six-chapter convention |
+| [*Summa theologiae*](vault/corpus/aquinas/summa-theologiae/index.md) | English · Dominican translation | All four divisions of Aquinas’s unfinished work, plus a provisional Supplement |
+| [*Summa theologiae*, Latin](https://www.corpusthomisticum.org/iopera.html) | Leonine text · Corpus Thomisticum | External reading edition linked from the vault |
+
+<details>
+<summary><strong>English Summa coverage</strong></summary>
+
+| Part | Questions | Articles |
+| --- | ---: | ---: |
+| *Prima Pars* | 119 | 584 |
+| *Prima Secundae* | 114 | 619 |
+| *Secunda Secundae* | 189 | 917 |
+| *Tertia Pars* | 90 | 549 |
+| Supplement · provisional | 99 | 446 |
+| **Total** | **611** | **3,115** |
+
+The Supplement is a posthumous compilation. Its source reports 328 OCR-flagged blocks and excludes the two printed appendices. [Supplement edition notes](https://bibliothecacatholica.com/summa/supp/)
+
+</details>
+
+## Build a work
+
+Set up Python 3.10 or later once.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python scripts/convert.py parma-1865
-python scripts/validate.py
 ```
 
-The last two commands run offline. Fetch the pinned witnesses into the ignored `.cache/sources/` directory for a source audit. The comparison HTML is documented as provenance. Its live bytes can change.
+List the available editions, then build by work ID or edition ID.
 
 ```sh
-python scripts/acquire.py parma-1865 --scans
+python scripts/build.py --list
+python scripts/build.py summa-theologiae
+python scripts/build.py de-ente-et-essentia
 ```
 
-The Latin transcription is a reviewed input. To revise it, compare against the print images, describe the change in the [pilot audit](docs/parma-pilot.md), update the input version and digest in [the edition catalogue](metadata/editions.yaml), regenerate the note, and validate. The acquisition script checks the archive witnesses against their SHA-256 digests.
+The build downloads pinned inputs on first use, verifies their SHA-256 checksums, generates Markdown, and validates coverage and links. Later builds reuse the local cache. The Parma input is included in the repository and builds offline from the start.
 
-See the [metadata and citation format](docs/format.md), [source review](docs/sources.md), [software license](LICENSE), and [content rights](CONTENT-LICENSES.md).
+## Sources and rights
+
+- [Edition catalogue](metadata/editions.yaml) records the edition, translator, source pin, checksum, and rights for each import.
+- [Format and passage references](docs/format.md) explains the note schema and identifiers such as `i.q2.a3`.
+- [Parma pilot audit](docs/parma-pilot.md) documents the Latin source and its known limitations.
+- [Source review](docs/sources.md) records candidate sources for Aquinas, Aristotle, and Plato.
+- [Software license](LICENSE) and [content rights](CONTENT-LICENSES.md) describe the terms for code and texts.
+
+Personal annotations belong in `vault/annotations/`, where new notes are ignored by Git.

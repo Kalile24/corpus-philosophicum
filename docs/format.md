@@ -11,6 +11,12 @@ Reading notes use UTF-8 Markdown with flat YAML front matter. A short work fits 
 
 The pilot’s `sectioned-text-v1` input is UTF-8 plain text. Start a section with `[locator] Printed heading` on its own line and separate paragraphs with blank lines. The converter carries the heading and paragraphs into the note. The manifest pins the input digest and expected section order.
 
+The `bibliotheca-summa-html` input reads the cited article from the downloaded HTML and preserves its paragraphs and argument order. The catalogue records the exact article, download URL, SHA-256 and expected section order. The checksum covers the source article element. The importer normalizes whitespace and carries inline emphasis into Markdown.
+
+The `summa-indexed-text` format reads a bulk UTF-8 edition and the publisher’s question and article inventory. Both inputs are pinned to one Git revision and checked by SHA-256. The importer preserves the prologues, question introductions, treatise labels, and article paragraphs. It unwraps hard-wrapped lines and removes decorative rules. Article headings carry canonical references. Repeated argument labels remain in the text under the first matching argument heading. Absent labels and inline variants follow the source.
+
+The edition records document source citation discrepancies. Generated headings follow the inventory, with the source headings retained next to any discrepant citation. The supplement is a posthumous compilation and has its own provenance and provisional status. [Supplement source and OCR notes](https://bibliothecacatholica.com/summa/supp/)
+
 ## Passage identifiers
 
 | Identifier | Scope |

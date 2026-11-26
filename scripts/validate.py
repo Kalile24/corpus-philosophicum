@@ -6,7 +6,7 @@ import re
 from urllib.parse import unquote, urlsplit
 
 from catalog import CACHE, ROOT, VAULT, read_catalog, read_sections, read_yaml, reading_path, verify_digest
-from convert import render
+from convert import render_files
 
 
 SHA256 = re.compile(r"[a-f0-9]{64}")
@@ -30,12 +30,18 @@ def validate_edition(edition_id, edition, work):
     if edition["text_role"] == "translation":
         require(edition["translator"], f"{edition_id}: missing translator")
 
+    files = render_files(edition_id, edition, work)
+    for path, contents in files.items():
+        require(
+            path.read_bytes() == contents.encode("utf-8"),
+            f"{path.relative_to(ROOT)} differs from its source",
+        )
+    if source["format"] == "summa-indexed-text":
+        directory = next(iter(files)).parent
+        require(set(directory.glob("*.md")) == set(files), "Unexpected Summa Markdown files")
+        return sum(len(re.findall(r"^## (?:i|i-ii|ii-ii|iii|suppl)\.q\d+\.a\d+ · ", text, re.MULTILINE)) for text in files.values())
+
     sections = read_sections(edition)
-    path = reading_path(edition_id, edition, work)
-    require(
-        path.read_bytes() == render(edition_id, edition, work).encode("utf-8"),
-        f"{path.relative_to(ROOT)} differs from its reviewed input",
-    )
     passage_map = read_yaml(ROOT / "metadata" / "passages" / f"{edition_id}.yaml")
     require(
         (passage_map["edition_id"], passage_map["language"]) == (edition_id, edition["language"]),
@@ -49,16 +55,19 @@ def validate_edition(edition_id, edition, work):
         f"{edition_id}: passage map entries differ from the source sections",
     )
 
-    page_numbers = [entry["starts_on"] for entry in entries]
-    scan_pages = {item.get("printed_page") for item in source["witnesses"] if item["kind"] == "scan"}
-    require(page_numbers == sorted(page_numbers), f"{edition_id}: passage pages out of order")
-    require(set(page_numbers) <= scan_pages, f"{edition_id}: chapter start without a scan")
-    targets = [target for target, _ in groupby(entry["corresponds_to"] for entry in entries)]
-    require(
-        targets == passage_map["reference_order"] and len(targets) == len(set(targets)),
-        f"{edition_id}: invalid reference map order or coverage",
-    )
-    for witness in source["witnesses"]:
+    witnesses = source.get("witnesses", [])
+    if any("starts_on" in entry for entry in entries):
+        page_numbers = [entry["starts_on"] for entry in entries]
+        scan_pages = {item.get("printed_page") for item in witnesses if item["kind"] == "scan"}
+        require(page_numbers == sorted(page_numbers), f"{edition_id}: passage pages out of order")
+        require(set(page_numbers) <= scan_pages, f"{edition_id}: chapter start without a scan")
+    if "reference_order" in passage_map:
+        targets = [target for target, _ in groupby(entry["corresponds_to"] for entry in entries)]
+        require(
+            targets == passage_map["reference_order"] and len(targets) == len(set(targets)),
+            f"{edition_id}: invalid reference map order or coverage",
+        )
+    for witness in witnesses:
         name = witness["file"]
         require(Path(name).name == name and name not in {".", ".."}, f"{edition_id}: invalid witness filename")
         require(

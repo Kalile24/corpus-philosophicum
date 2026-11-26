@@ -81,3 +81,250 @@ parma-1865:
         file: page-337.jpg
         url: https://archive.org/download/sanctithomaeaqui16thom/page/n352/mode/1up
         sha256: 0f6b3ce96ce73a7f7f7dbe7c4dcf79f74f08caca0032f1ef4d332880379eabd3
+
+summa-i-q2-a3-dominican:
+  work_id: summa-theologiae
+  title: "Summa theologiae I, q. 2, a. 3 — Whether God Exists?"
+  language: en
+  text_role: translation
+  editor: null
+  translator: Fathers of the English Dominican Province
+  bibliographic_citation: >-
+    Thomas Aquinas. Summa Theologica, First Part, question 2, article 3.
+    Translated by the Fathers of the English Dominican Province.
+    Project Gutenberg eBook 17611, via Bibliotheca Catholica.
+  section_order: [obj1, obj2, sed-contra, respondeo, ad1, ad2]
+  rights:
+    status: public-domain
+    jurisdictions: [US]
+    basis: >-
+      Bibliotheca Catholica identifies the English translation as public domain
+      in the United States and documents its comparison with pre-1931 printings.
+      The import extracts the article text from its HTML.
+    evidence:
+      - https://bibliothecacatholica.com/summa/1/q2/a3/
+      - https://www.gutenberg.org/ebooks/17611
+  source:
+    format: bibliotheca-summa-html
+    article: "I, q. 2, a. 3"
+    path: .cache/sources/summa-i-q2-a3-dominican/article.html
+    url: https://bibliothecacatholica.com/summa/1/q2/a3/
+    download_url: https://bibliothecacatholica.com/summa/1/q2/a3/
+    version: bibliotheca-catholica-summa-1-2-3-snapshot-1
+    sha256: 9e3494102e24976dabad16d4fab6579a2979b1a124a01a769e3d9d15afb412ff
+
+summa-prima-pars-dominican:
+  work_id: summa-theologiae
+  title: "Summa theologiae · Prima Pars"
+  language: en
+  text_role: translation
+  editor: null
+  translator: Fathers of the English Dominican Province
+  bibliographic_citation: >-
+    Thomas Aquinas. Summa Theologica, First Part (Prima Pars).
+    Translated by the Fathers of the English Dominican Province.
+    New York: Benziger Brothers. Project Gutenberg eBook 17611,
+    distributed by Bibliotheca Catholica.
+  rights:
+    status: public-domain
+    jurisdictions: [US]
+    basis: >-
+      Bibliotheca Catholica identifies the English First Part as public domain
+      in the United States and documents comparison with pre-1931 printings.
+      The import reproduces the historical translation, including its prologue.
+    evidence:
+      - https://bibliothecacatholica.com/summa/1/
+      - https://www.gutenberg.org/ebooks/17611
+  source:
+    format: summa-indexed-text
+    path: .cache/sources/summa-prima-pars-dominican/pg-17611.txt
+    url: https://www.gutenberg.org/ebooks/17611
+    download_url: https://raw.githubusercontent.com/BibliothecaCatholica/bibliotheca-catholica/e2bbd116c1535321577b305a823391ca70a31799/data/texts/pg-17611.txt
+    version: e2bbd116c1535321577b305a823391ca70a31799
+    sha256: c9443221a31768991db4bbe37e6ed035b278143a6728af64dc8ba0cf8e79154d
+    inventory:
+      path: .cache/sources/summa-prima-pars-dominican/summa.json
+      url: https://raw.githubusercontent.com/BibliothecaCatholica/bibliotheca-catholica/e2bbd116c1535321577b305a823391ca70a31799/data/summa.json
+      sha256: 9c3b70d71741ba9623fb1808d3bf9945715f036a08ae22ad4fe181194ddc4164
+    part: I
+    questions: 119
+    articles: 584
+    numberless_questions:
+      116: 'ON FATE
+
+        (In Four Articles)'
+    citation_exceptions:
+      i.q19.a9: NINTH ARTICLE [I, Q. 19, Art. 8]
+      i.q28.a4: FOURTH ARTICLE [I, Q. 28, Art. 3]
+      i.q37.a1: FIRST ARTICLE [I, Q. 37, Art. 2]
+      i.q42.a4: FOURTH ARTICLE [I, Q. 4, Art. 4]
+      i.q60.a3: THIRD ARTICLE [I, Q. 60, Art. 4]
+      i.q62.a9: NINTH ARTICLE [I, Q. 62, Art. 3]
+      i.q86.a1: FIRST ARTICLE [I, Q. 86, Art. 4]
+      i.q111.a2: SECOND ARTICLE [I, Q. 111, Art. 3]
+
+summa-prima-secundae-dominican:
+  work_id: summa-theologiae
+  title: Summa theologiae · Prima Secundae
+  language: en
+  text_role: translation
+  editor: null
+  translator: Fathers of the English Dominican Province
+  bibliographic_citation: 'Thomas Aquinas. Summa Theologica, First Part of the Second Part (Prima Secundae).
+    Translated by the Fathers of the English Dominican Province. New York: Benziger Brothers. Project Gutenberg
+    eBook 17897, distributed by Bibliotheca Catholica.'
+  rights:
+    status: public-domain
+    jurisdictions:
+    - US
+    basis: Bibliotheca Catholica identifies the historical translation as public domain in the United States.
+    evidence:
+    - https://bibliothecacatholica.com/summa/1-2/
+    - https://www.gutenberg.org/ebooks/17897
+  source:
+    format: summa-indexed-text
+    path: .cache/sources/summa-prima-secundae-dominican/pg-17897.txt
+    url: https://www.gutenberg.org/ebooks/17897
+    download_url: https://raw.githubusercontent.com/BibliothecaCatholica/bibliotheca-catholica/e2bbd116c1535321577b305a823391ca70a31799/data/texts/pg-17897.txt
+    version: e2bbd116c1535321577b305a823391ca70a31799
+    sha256: 9722b299e1a91c43f989a282ebd857c92fdde442611035cba002f94b817c2be0
+    inventory:
+      path: .cache/sources/summa-prima-pars-dominican/summa.json
+      url: https://raw.githubusercontent.com/BibliothecaCatholica/bibliotheca-catholica/e2bbd116c1535321577b305a823391ca70a31799/data/summa.json
+      sha256: 9c3b70d71741ba9623fb1808d3bf9945715f036a08ae22ad4fe181194ddc4164
+    part: I-II
+    questions: 114
+    articles: 619
+    numberless_questions:
+      1: 'OF MAN''S LAST END
+
+        (In Eight Articles)'
+    citation_exceptions:
+      i-ii.q2.a6: SIXTH ARTICLE [I-II, Q. 2, Art. 5]
+      i-ii.q23.a1: QUESTION 23
+      i-ii.q50.a2: SECOND ARTICLE [I-II, Q. 50, art. 2]
+      i-ii.q61.a2: SECOND ARTICLE [I-II, Q. 61, Art. 5]
+      i-ii.q109.a6: SIXTH ARTICLE [I, Q. 109, Art. 6]
+
+summa-secunda-secundae-dominican:
+  work_id: summa-theologiae
+  title: Summa theologiae · Secunda Secundae
+  language: en
+  text_role: translation
+  editor: null
+  translator: Fathers of the English Dominican Province
+  bibliographic_citation: 'Thomas Aquinas. Summa Theologica, Second Part of the Second Part (Secunda Secundae).
+    Translated by the Fathers of the English Dominican Province. New York: Benziger Brothers. Project Gutenberg
+    eBook 18755, distributed by Bibliotheca Catholica.'
+  rights:
+    status: public-domain
+    jurisdictions:
+    - US
+    basis: Bibliotheca Catholica identifies the historical translation as public domain in the United States.
+    evidence:
+    - https://bibliothecacatholica.com/summa/2-2/
+    - https://www.gutenberg.org/ebooks/18755
+  source:
+    format: summa-indexed-text
+    path: .cache/sources/summa-secunda-secundae-dominican/pg-18755.txt
+    url: https://www.gutenberg.org/ebooks/18755
+    download_url: https://raw.githubusercontent.com/BibliothecaCatholica/bibliotheca-catholica/e2bbd116c1535321577b305a823391ca70a31799/data/texts/pg-18755.txt
+    version: e2bbd116c1535321577b305a823391ca70a31799
+    sha256: eeea1030b31e6c5d4b6fb7522770f108902d704cb2eee56bae1b10b1afa57b6f
+    inventory:
+      path: .cache/sources/summa-prima-pars-dominican/summa.json
+      url: https://raw.githubusercontent.com/BibliothecaCatholica/bibliotheca-catholica/e2bbd116c1535321577b305a823391ca70a31799/data/summa.json
+      sha256: 9c3b70d71741ba9623fb1808d3bf9945715f036a08ae22ad4fe181194ddc4164
+    part: II-II
+    questions: 189
+    articles: 917
+    numberless_questions:
+      183: 'OF MAN''S VARIOUS DUTIES AND STATES IN GENERAL
+
+        (In Four Articles)'
+    citation_exceptions:
+      ii-ii.q19.a7: SIXTH ARTICLE [II-II, Q. 19, Art. 6]
+      ii-ii.q19.a8: SEVENTH ARTICLE [II-II, Q. 19, Art. 7]
+      ii-ii.q24.a6: SIXTH ARTICLE
+      ii-ii.q46.a2: SECOND ARTICLE [II-II, Q. 45, Art. 2]
+      ii-ii.q87.a3: THIRD ARTICLE [II-II, Q. 87, Art. 4]
+      ii-ii.q105.a1: FIRST ARTICLE [II-II, Q. 105, Art. 2]
+      ii-ii.q146.a2: SECOND ARTICLE [II-II, Q. 146, Art. 1]
+      ii-ii.q154.a10: TENTH ARTICLE [II-II, Q. 154, Art. 1]
+      ii-ii.q163.a3: THIRD ARTICLE [II-II, Q. 163, Art. 7]
+      ii-ii.q174.a5: FIFTH ARTICLE [II-II, Q. 174, Art. 6]
+      ii-ii.q181.a3: THIRD ARTICLE [II-II, Q. 811, Art. 3]
+
+summa-tertia-pars-dominican:
+  work_id: summa-theologiae
+  title: Summa theologiae · Tertia Pars
+  language: en
+  text_role: translation
+  editor: null
+  translator: Fathers of the English Dominican Province
+  bibliographic_citation: 'Thomas Aquinas. Summa Theologica, Third Part (Tertia Pars). Translated by the Fathers
+    of the English Dominican Province. New York: Benziger Brothers. Project Gutenberg eBook 19950, distributed
+    by Bibliotheca Catholica.'
+  rights:
+    status: public-domain
+    jurisdictions:
+    - US
+    basis: Bibliotheca Catholica identifies the historical translation as public domain in the United States.
+    evidence:
+    - https://bibliothecacatholica.com/summa/3/
+    - https://www.gutenberg.org/ebooks/19950
+  source:
+    format: summa-indexed-text
+    path: .cache/sources/summa-tertia-pars-dominican/pg-19950.txt
+    url: https://www.gutenberg.org/ebooks/19950
+    download_url: https://raw.githubusercontent.com/BibliothecaCatholica/bibliotheca-catholica/e2bbd116c1535321577b305a823391ca70a31799/data/texts/pg-19950.txt
+    version: e2bbd116c1535321577b305a823391ca70a31799
+    sha256: 4adb238f7c98be1c4c7d71275d29d479d923d2c447d16a692365c79ada81cdb5
+    inventory:
+      path: .cache/sources/summa-prima-pars-dominican/summa.json
+      url: https://raw.githubusercontent.com/BibliothecaCatholica/bibliotheca-catholica/e2bbd116c1535321577b305a823391ca70a31799/data/summa.json
+      sha256: 9c3b70d71741ba9623fb1808d3bf9945715f036a08ae22ad4fe181194ddc4164
+    part: III
+    questions: 90
+    articles: 549
+    citation_exceptions:
+      iii.q5.a4: FOURTH ARTICLE [II-II, Q. 5, Art. 4]
+      iii.q48.a4: FOURTH ARTICLE [III, Q. 48, Art. 3]
+      iii.q60.a6: SIXTH ARTICLE [III, Q. 60, Art. 5]
+      iii.q89.a5: FIFTH ARTICLE [III, Q. 86, Art. 5]
+
+summa-supplement-dominican:
+  work_id: summa-theologiae
+  title: Summa theologiae · Supplement
+  language: en
+  text_role: translation
+  editor: null
+  translator: Fathers of the English Dominican Province
+  bibliographic_citation: Supplement to the Third Part. Posthumous compilation from Thomas Aquinas’s Commentary
+    on the Sentences, book IV. Translated by the Fathers of the English Dominican Province. Bibliotheca Catholica
+    transcription of the 1917, 1921 and 1922 printings.
+  rights:
+    status: public-domain
+    jurisdictions:
+    - US
+    basis: Bibliotheca Catholica identifies the historical translation as public domain in the United States.
+      Its transcription records 328 flagged OCR blocks and excludes the two printed appendices.
+    evidence:
+    - https://bibliothecacatholica.com/summa/supp/
+    - https://raw.githubusercontent.com/BibliothecaCatholica/bibliotheca-catholica/e2bbd116c1535321577b305a823391ca70a31799/data/sources/ia-summa-supplement.json
+  source:
+    format: summa-indexed-text
+    path: .cache/sources/summa-supplement-dominican/ia-summa-supplement.txt
+    url: https://raw.githubusercontent.com/BibliothecaCatholica/bibliotheca-catholica/e2bbd116c1535321577b305a823391ca70a31799/data/sources/ia-summa-supplement.json
+    download_url: https://raw.githubusercontent.com/BibliothecaCatholica/bibliotheca-catholica/e2bbd116c1535321577b305a823391ca70a31799/data/texts/ia-summa-supplement.txt
+    version: e2bbd116c1535321577b305a823391ca70a31799
+    sha256: 0b924be164199ec94207cc66fe0e3712f2a0325d09c71ea4da60dd073e2b0586
+    inventory:
+      path: .cache/sources/summa-prima-pars-dominican/summa.json
+      url: https://raw.githubusercontent.com/BibliothecaCatholica/bibliotheca-catholica/e2bbd116c1535321577b305a823391ca70a31799/data/summa.json
+      sha256: 9c3b70d71741ba9623fb1808d3bf9945715f036a08ae22ad4fe181194ddc4164
+    part: Suppl.
+    questions: 99
+    articles: 446
+  attribution: Posthumous compilation from Thomas Aquinas’s Commentary on the Sentences, book IV
+  reading_status: provisional
