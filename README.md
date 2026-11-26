@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/corpus-philosophicum.png" width="184" alt="Corpus Philosophicum seal, a gold open codex on a dark green field">
-</p>
-
 <h1 align="center">Corpus Philosophicum</h1>
 
 <p align="center">
