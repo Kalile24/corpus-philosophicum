@@ -1,12 +1,30 @@
-# Corpus Philosophicum
+<p align="center">
+  <img src="assets/corpus-philosophicum.png" width="184" alt="Corpus Philosophicum seal, a gold open codex on a dark green field">
+</p>
 
-**Primary philosophical texts in Markdown, ready to read in Obsidian and easy to rebuild.**
+<h1 align="center">Corpus Philosophicum</h1>
 
-[Browse the vault](vault/Home.md) · [Build a work](#build-a-work) · [Source and licensing notes](#sources-and-rights)
+<p align="center">
+  <strong><em>Ad fontes, ad sapientiam.</em></strong><br>
+  <em>To the sources, to wisdom.</em>
+</p>
+
+<p align="center">
+  An open library of primary philosophical texts.<br>
+  Read in Obsidian, cite by passage, and rebuild from pinned editions.
+</p>
+
+<p align="center">
+  <a href="vault/Home.md"><strong>Browse the vault</strong></a>
+  · <a href="#build-a-work">Build a work</a>
+  · <a href="#sources-and-rights">Sources and rights</a>
+</p>
+
+---
 
 ## Read the corpus
 
-Open `vault/` as an Obsidian vault and start at [Home](vault/Home.md). The indexes work with standard Markdown links, so you can also browse the corpus directly on GitHub.
+Start with Aquinas. Open `vault/` in Obsidian or follow the reading indexes on GitHub.
 
 | Work | Edition | Coverage |
 | --- | --- | --- |
@@ -15,7 +33,7 @@ Open `vault/` as an Obsidian vault and start at [Home](vault/Home.md). The index
 | [*Summa theologiae*, Latin](https://www.corpusthomisticum.org/iopera.html) | Leonine text · Corpus Thomisticum | External reading edition linked from the vault |
 
 <details>
-<summary><strong>English Summa coverage</strong></summary>
+<summary><strong>Inside the English Summa · 611 questions and 3,115 articles</strong></summary>
 
 | Part | Questions | Articles |
 | --- | ---: | ---: |
