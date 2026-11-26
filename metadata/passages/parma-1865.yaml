@@ -1,0 +1,39 @@
+edition_id: parma-1865
+language: la
+reference_scheme: six-chapter
+reference_order: [pr, c1, c2, c3, c4, c5, c6]
+reference_evidence: https://forage.com/aquinas/being-and-essence/
+granularity: chapter
+sections:
+  - locator: pr
+    heading: Prooemium.
+    starts_on: 330
+    corresponds_to: pr
+  - locator: c1
+    heading: Caput primum.
+    starts_on: 330
+    corresponds_to: c1
+  - locator: c2
+    heading: Caput II.
+    starts_on: 330
+    corresponds_to: c2
+  - locator: c3
+    heading: Caput III.
+    starts_on: 331
+    corresponds_to: c2
+  - locator: c4
+    heading: Caput IV.
+    starts_on: 333
+    corresponds_to: c3
+  - locator: c5
+    heading: Caput V.
+    starts_on: 334
+    corresponds_to: c4
+  - locator: c6
+    heading: Caput VI.
+    starts_on: 335
+    corresponds_to: c5
+  - locator: c7
+    heading: Caput VII.
+    starts_on: 336
+    corresponds_to: c6

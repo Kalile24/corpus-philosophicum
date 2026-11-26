@@ -1,0 +1,83 @@
+parma-1865:
+  work_id: de-ente-et-essentia
+  title: De ente et essentia
+  language: la
+  text_role: original
+  editor: null
+  translator: null
+  bibliographic_citation: >-
+    Thomas Aquinas. De ente et essentia. In Opera omnia ad fidem optimarum
+    editionum accurate recognita, tom. XVI, Opusculum XXVI, pp. 330–337.
+    Parmae, Typis Petri Fiaccadori, 1865.
+  section_order: [pr, c1, c2, c3, c4, c5, c6, c7]
+  rights:
+    status: public-domain
+    jurisdictions: [BR, US]
+    basis: >-
+      The medieval Latin work and the nineteenth-century Parma edition are
+      public domain. The reading note reproduces the historical text.
+      The Forage page describes its Latin transcription as public domain.
+    evidence:
+      - https://archive.org/download/sanctithomaeaqui16thom/page/n6/mode/1up
+      - https://forage.com/aquinas/being-and-essence/
+      - https://www.planalto.gov.br/ccivil_03/leis/l9610.htm
+      - https://www.copyright.gov/what-is-copyright/index.html
+  source:
+    format: sectioned-text-v1
+    path: sources/parma-1865/transcription.txt
+    url: https://archive.org/details/sanctithomaeaqui16thom
+    version: parma-1865-transcription-1
+    sha256: 8657b0faccdf0dc660166409ef11c95f6b5a3fbd5e7bc3448715e6d51982067d
+    witnesses:
+      - kind: ocr
+        file: volume-ocr.txt
+        url: https://archive.org/download/sanctithomaeaqui16thom/sanctithomaeaqui16thom_djvu.txt
+        sha256: e50dac5b66d3e7ce9058fa6b90923c5bd83314bbeaa6ddf85f4875ae7fe0c0e7
+      - kind: transcription
+        file: forage-latin-source.html
+        url: https://forage.com/aquinas/being-and-essence/
+        sha256: 94a6ab71a2b9d3eeb7def1780e1f34af617cb6168df36c55aaddc701f7fda7e7
+      - kind: scan
+        file: title-page.jpg
+        url: https://archive.org/download/sanctithomaeaqui16thom/page/n6/mode/1up
+        sha256: ca216cc957c44b5bac2a85133e2604d25b8b63aa71fd21e30601995d75937046
+      - kind: scan
+        printed_page: 330
+        file: page-330.jpg
+        url: https://archive.org/download/sanctithomaeaqui16thom/page/n345/mode/1up
+        sha256: 491c5f8a3151fb4647124bcbd1477f67f0c78fda9cc4aacd7484cdf0bc4879b5
+      - kind: scan
+        printed_page: 331
+        file: page-331.jpg
+        url: https://archive.org/download/sanctithomaeaqui16thom/page/n346/mode/1up
+        sha256: a496f6005e509b94cb6350f0c2888ecd6c4ce2a9ffe2a02f4f4d47b65a6c0961
+      - kind: scan
+        printed_page: 332
+        file: page-332.jpg
+        url: https://archive.org/download/sanctithomaeaqui16thom/page/n347/mode/1up
+        sha256: ecdb071d15ebf50ae8869596a5ba674349aa1840155ad710fc160c3bc40afa9e
+      - kind: scan
+        printed_page: 333
+        file: page-333.jpg
+        url: https://archive.org/download/sanctithomaeaqui16thom/page/n348/mode/1up
+        sha256: ecd84fc5342bbb1753cb2ae65abe1eb3874a50ef2e67bc86271144c050104acd
+      - kind: scan
+        printed_page: 334
+        file: page-334.jpg
+        url: https://archive.org/download/sanctithomaeaqui16thom/page/n349/mode/1up
+        sha256: b02e31ea2b5769105ad649e25e2bb797852baa23355cbd86b57161693671d8e7
+      - kind: scan
+        printed_page: 335
+        file: page-335.jpg
+        url: https://archive.org/download/sanctithomaeaqui16thom/page/n350/mode/1up
+        sha256: b7b77273e1267be5a63c3b5bd8fa6e3fb586c1ca842e2c5f8c1c365ae63bdd32
+      - kind: scan
+        printed_page: 336
+        file: page-336.jpg
+        url: https://archive.org/download/sanctithomaeaqui16thom/page/n351/mode/1up
+        sha256: 7f930cd029a766ac8e26a941fe8b09127a76c28f498777aa18685a5170c2716e
+      - kind: scan
+        printed_page: 337
+        file: page-337.jpg
+        url: https://archive.org/download/sanctithomaeaqui16thom/page/n352/mode/1up
+        sha256: 0f6b3ce96ce73a7f7f7dbe7c4dcf79f74f08caca0032f1ef4d332880379eabd3

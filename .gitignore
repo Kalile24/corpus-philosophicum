@@ -1,0 +1,8 @@
+.cache/
+.venv/
+__pycache__/
+vault/.obsidian/
+vault/annotations/*
+!vault/annotations/README.md
+
+/.obsidian/
